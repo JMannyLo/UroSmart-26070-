@@ -1,0 +1,26 @@
+#include <Arduino.h>
+#include "HX711.h"
+
+#define LOADCELL_DOUT_PIN 16
+#define LOADCELL_SCK_PIN  4
+
+HX711 scale;
+
+void setup() {
+  Serial.begin(115200);   
+  delay(50);
+
+  Serial.println("ESP32 + HX711");
+
+  scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN);
+
+  scale.set_scale(100);  // your calibration factor
+  scale.tare();
+}
+
+void loop() {
+  if (scale.is_ready()) {
+    float value = scale.get_units(1);  // NO averaging = max speed
+    Serial.println(value, 3);
+  }
+}
